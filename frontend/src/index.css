@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-app-gradient text-white/90;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.06] backdrop-blur-xl border border-white/[0.12] shadow-glass rounded-2xl transition-all duration-200;
+  }
+
+  .glass-card-interactive {
+    @apply hover:bg-white/[0.09] hover:border-white/[0.2] hover:-translate-y-0.5 hover:shadow-xl;
+  }
+
+  .glass-input {
+    @apply w-full rounded-xl bg-white/[0.05] border border-white/[0.12] px-4 py-2.5 text-sm text-white placeholder:text-white/35 outline-none transition-all duration-150;
+  }
+
+  .glass-input:hover {
+    @apply border-white/[0.2];
+  }
+
+  .glass-input:focus {
+    @apply shadow-glow border-brand-violet/50;
+  }
+
+  .heading-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-white/70;
+  }
+}
+
+::selection {
+  background-color: rgba(255, 100, 82, 0.35);
+}
+
+/* Slim, on-brand scrollbars instead of the default OS chrome */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: padding-box;
+}
